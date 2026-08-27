@@ -4,6 +4,11 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
 git -C "$DIR" pull || true
 
-# TODO: check if we can connect to the right network
+. "$DIR/restic.env"
+
+if ! timeout 1 nslookup "$_RESTIC_SERVER" >/dev/null; then
+    echo "cannot resolve backup server, not backing up"
+    exit 0;
+fi
 
 "$DIR/backup.sh"
