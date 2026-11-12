@@ -1,4 +1,7 @@
 #!/bin/sh
-# copy this to /etc/cron.daily
+# copy this to /etc/cron.daily/restic
+# no dots in filename
+# test with
+#   run-parts --test /etc/cron.daily
 # we want to run as root not user because docker leaves files owned by root stuff
 chronic /home/mara/src/restic-scripts/cron.sh
